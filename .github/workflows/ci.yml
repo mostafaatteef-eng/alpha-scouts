@@ -1,7 +1,7 @@
 name: Local development tests
 on:
   push:
-    branches: [development]
+    branches: [development, v0.2-secure-core]
   pull_request:
     branches: [main]
 permissions:
@@ -16,5 +16,9 @@ jobs:
           persist-credentials: false
       - name: Check runtime
         run: node --version
+      - name: Install dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Check cloud JavaScript
+        run: node --check api/core.mjs && node --check public/preview.js
       - name: Run tests
         run: npm test
