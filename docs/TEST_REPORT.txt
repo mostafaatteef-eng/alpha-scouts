@@ -1,0 +1,1 @@
+Local original source rerun on 2026-12-26, Node v22.16.0: six tests passed; zero failed. GitHub port includes equivalent source and test suite but remote CI not yet verified. Browser visual testing and production security testing remain outstanding.
